@@ -18,25 +18,29 @@ using Pkg
 Pkg.Registry.add(Pkg.RegistrySpec(url = "https://github.com/DarrylGamroth/PackageRegistry.git"))
 Pkg.add(["Vortex", "VortexStreams", "VortexCUDA_jll", "CUDA"])
 
-import VortexCUDA_jll
-VortexCUDA_jll.select_provider!(:cuda)
-```
-
-Restart Julia with the same project. Load CUDA.jl to activate the Julia extensions.
-Check the native provider and the device separately.
-
-```julia
-import CUDA, Vortex, VortexStreams
+# Vortex 0.1.2 or later
+import Vortex, VortexStreams
+# Load CUDA.jl now or later, including after a CPU scan.
+import CUDA
 @assert Vortex.capabilities().cuda == 1
 @assert CUDA.functional()
 ```
 
-To restore the default, run `VortexCUDA_jll.select_provider!(:cpu)` after importing
-the package, then restart. Installation alone leaves the CPU selection unchanged.
-The selector writes the absolute library path to the local `Vortex_jll` preference
-in `LocalPreferences.toml`. Preferences.jl may also add the Vortex_jll UUID to
-the project's extras. Repeat selection after moving the depot or upgrading the
-CUDA artifact. Keep machine-specific preferences out of version control.
+Vortex 0.1.2 and later automatically use the combined library when CUDA.jl
+and VortexCUDA_jll are installed in the active project before Vortex loads.
+Importing CUDA.jl activates GPU methods. Choose CPU or GPU per operation
+with `Vortex.scan` or `Vortex.cuscan`. No selector or restart is needed to
+alternate between them. Installing a missing dependency after Vortex loads
+requires a fresh process so outstanding native handles stay valid.
+
+### Older clients and custom providers
+
+For Vortex 0.1.1 and earlier, import VortexCUDA_jll, run
+`VortexCUDA_jll.select_provider!(:cuda)` and restart Julia. This stores
+an absolute path in `LocalPreferences.toml` and may add the Vortex_jll
+UUID to the project's extras. To clear that override, call
+`VortexCUDA_jll.select_provider!(:cpu)` and restart. This restores the
+client's default selection, including automatic selection on newer versions.
 
 For a single process, set the higher-priority override before importing either
 Julia client or Vortex_jll in a fresh Julia session.

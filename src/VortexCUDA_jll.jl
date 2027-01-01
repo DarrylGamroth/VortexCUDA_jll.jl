@@ -11,7 +11,9 @@ JLLWrappers.@generate_main_file("VortexCUDA", Base.UUID("701a9806-864a-4ba1-9992
 """
     VortexCUDA_jll.select_provider!(provider::Symbol)
 
-Select `:cuda` or `:cpu` for the active Julia project, effective on restart.
+Set a local CUDA library override with `:cuda` or clear it with `:cpu`.
+Changes take effect on restart. Vortex 0.1.2 and later select the combined
+library automatically when CUDA and VortexCUDA_jll are both installed.
 The explicit `VORTEX_LIBRARY` environment variable takes precedence.
 This sets the local JLLWrappers library preference for Vortex_jll. Repeat
 after moving the depot or updating the CUDA artifact.
