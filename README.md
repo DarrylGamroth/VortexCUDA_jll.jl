@@ -56,7 +56,7 @@ finalizers between separately loaded native providers.
 
 ## Binary support
 
-Version 0.1.1+0 targets x86-64 Linux with glibc 2.39 or newer. Recording
+Version 0.1.1+1 targets x86-64 Linux with glibc 2.39 or newer. Recording
 requires io_uring. GPU operations require a compatible NVIDIA driver and device.
 The library loads without CUDA.jl or an installed CUDA toolkit. DuckDB is disabled.
 
@@ -93,15 +93,16 @@ julia --startup-file=no --project=. -e 'import VortexStreams; include(joinpath(p
 
 ## Rebuild the native provider
 
-Both JLL recipes use [Vortex at `486877e31`](https://github.com/DarrylGamroth/vortex/commit/486877e31a3cd08e8b7561037b29ab06de79eef5)
+Both JLL recipes use [Vortex at `51f6dec2d`](https://github.com/DarrylGamroth/vortex/commit/51f6dec2d43bdddda091290a9f53c3e887e976d4)
 and [vortex-stream at `8c3bfe1`](https://github.com/DarrylGamroth/vortex-stream/commit/8c3bfe1279bfe74e9d1d3fe220eed572d46b185f).
-Keep the two source pins in sync so both providers expose the same core
-and stream interfaces.
+The fork pins the stream crates in Cargo.toml and Cargo.lock. Both
+providers should use the same fork revision for core and stream ABI parity.
 
-[build-native.sh](build-native.sh) verifies each checkout and builds with
+[build-native.sh](build-native.sh) verifies the Vortex revision and builds with
 the locked Cargo dependencies. The CPU bindings and CUDA implementation
 are in the fork. No release patches are needed. For a local mirror, set
-`VORTEX_GIT_BASE` to a parent URL containing `vortex` and `vortex-stream`.
+`VORTEX_GIT_BASE` to a parent URL containing `vortex`. Cargo fetches
+the pinned stream sources independently.
 
 The shipped 0.1.0+0 artifact and its checksums are unchanged. To reproduce
 it, use the [original recipe](https://github.com/DarrylGamroth/VortexCUDA_jll.jl/blob/a451c0d7f3069612f15cdde579a7a4ed4e154afb/build-native.sh).

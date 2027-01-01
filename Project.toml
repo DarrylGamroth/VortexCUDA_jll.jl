@@ -1,6 +1,6 @@
 name = "VortexCUDA_jll"
 uuid = "701a9806-864a-4ba1-9992-6e690b7d987a"
-version = "0.1.1+0"
+version = "0.1.1+1"
 
 [deps]
 Artifacts = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
