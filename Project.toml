@@ -1,6 +1,6 @@
 name = "VortexCUDA_jll"
 uuid = "701a9806-864a-4ba1-9992-6e690b7d987a"
-version = "0.1.0+0"
+version = "0.1.1+0"
 
 [deps]
 Artifacts = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
@@ -15,7 +15,7 @@ Artifacts = "1"
 JLLWrappers = "1.7"
 Libdl = "1"
 Preferences = "1.5"
-Vortex_jll = "0.1"
+Vortex_jll = "0.1.1"
 julia = "1.10"
 
 [extras]

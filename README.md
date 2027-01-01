@@ -56,7 +56,7 @@ finalizers between separately loaded native providers.
 
 ## Binary support
 
-Version 0.1.0+0 targets x86-64 Linux with glibc 2.39 or newer. Recording
+Version 0.1.1+0 targets x86-64 Linux with glibc 2.39 or newer. Recording
 requires io_uring. GPU operations require a compatible NVIDIA driver and device.
 The library loads without CUDA.jl or an installed CUDA toolkit. DuckDB is disabled.
 
