@@ -93,11 +93,22 @@ julia --startup-file=no --project=. -e 'import VortexStreams; include(joinpath(p
 
 ## Rebuild the native provider
 
-[build-native.sh](build-native.sh) checks out the pinned Vortex and vortex-stream
-revisions, verifies the CPU binding and CUDA source patches from their GitHub
-releases and builds with the locked Cargo dependencies. The release used Rust
-1.101.0 and CUDA 13.5.79. Building requires rustup, a C/C++ toolchain, libclang,
-Git, curl and the CUDA toolkit. Set `CUDA_PATH` if it is outside `/usr/local/cuda`.
+Both JLL recipes use [Vortex at `486877e31`](https://github.com/DarrylGamroth/vortex/commit/486877e31a3cd08e8b7561037b29ab06de79eef5)
+and [vortex-stream at `8c3bfe1`](https://github.com/DarrylGamroth/vortex-stream/commit/8c3bfe1279bfe74e9d1d3fe220eed572d46b185f).
+Keep the two source pins in sync so both providers expose the same core
+and stream interfaces.
+
+[build-native.sh](build-native.sh) verifies each checkout and builds with
+the locked Cargo dependencies. The CPU bindings and CUDA implementation
+are in the fork. No release patches are needed. For a local mirror, set
+`VORTEX_GIT_BASE` to a parent URL containing `vortex` and `vortex-stream`.
+
+The shipped 0.1.0+0 artifact and its checksums are unchanged. To reproduce
+it, use the [original recipe](https://github.com/DarrylGamroth/VortexCUDA_jll.jl/blob/a451c0d7f3069612f15cdde579a7a4ed4e154afb/build-native.sh).
+Building requires rustup, a C/C++ toolchain, libclang, Git and the CUDA
+toolkit. Set `CUDA_PATH` if it is outside `/usr/local/cuda`. For a new
+release, test against the CPU artifact built from the same pins and
+update the version and download tag before packaging.
 
 ```sh
 build=$(mktemp -d)
