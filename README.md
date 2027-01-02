@@ -56,8 +56,10 @@ finalizers between separately loaded native providers.
 
 ## Binary support
 
-Version 0.1.3+0 targets x86-64 Linux with glibc 2.39 or newer. Recording
-requires io_uring. GPU operations require a compatible NVIDIA driver and device.
+Version 0.1.3+0 targets x86-64 Linux with glibc 2.39 or newer. Planned
+file recording requires io_uring. [Heap and memfd feeds](https://github.com/DarrylGamroth/VortexStreams.jl#volatile-streams-and-early-checkpoints)
+use host memory and run without io_uring. GPU operations require a
+compatible NVIDIA driver and device.
 The library loads without CUDA.jl or an installed CUDA toolkit. DuckDB is disabled.
 
 * `libvortex_ffi` and `libvortex_cuda_ffi` point to one library implementing
