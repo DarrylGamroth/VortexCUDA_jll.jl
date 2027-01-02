@@ -1,9 +1,9 @@
 [[VortexCUDA]]
 arch = "x86_64"
-git-tree-sha1 = "e4206573194cc023902ca8631a355632c83af0fc"
+git-tree-sha1 = "05b38c25aeab7ae5a0d05df693f676ab69cce9a8"
 libc = "glibc"
 os = "linux"
 
     [[VortexCUDA.download]]
-    sha256 = "1c857c61f7d8c2014b2e6552ce98a734662f7916e4fec3a524adcd6f7d3a6423"
-    url = "https://github.com/DarrylGamroth/VortexCUDA_jll.jl/releases/download/VortexCUDA-v0.1.2%2B0/VortexCUDA-x86_64-linux-gnu-e4206573194cc023902ca8631a355632c83af0fc.tar.gz"
+    sha256 = "91b5de48dcf3f6a2f080375721f45e0afab2e24aea072174f99662a11ded8613"
+    url = "https://github.com/DarrylGamroth/VortexCUDA_jll.jl/releases/download/VortexCUDA-v0.1.3%2B0/VortexCUDA-x86_64-linux-gnu-05b38c25aeab7ae5a0d05df693f676ab69cce9a8.tar.gz"
