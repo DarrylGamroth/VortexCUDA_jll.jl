@@ -56,7 +56,7 @@ finalizers between separately loaded native providers.
 
 ## Binary support
 
-Version 0.1.1+1 targets x86-64 Linux with glibc 2.39 or newer. Recording
+Version 0.1.2+0 targets x86-64 Linux with glibc 2.39 or newer. Recording
 requires io_uring. GPU operations require a compatible NVIDIA driver and device.
 The library loads without CUDA.jl or an installed CUDA toolkit. DuckDB is disabled.
 
@@ -93,8 +93,9 @@ julia --startup-file=no --project=. -e 'import VortexStreams; include(joinpath(p
 
 ## Rebuild the native provider
 
-Both JLL recipes use [Vortex at `51f6dec2d`](https://github.com/DarrylGamroth/vortex/commit/51f6dec2d43bdddda091290a9f53c3e887e976d4)
-and [vortex-stream at `8c3bfe1`](https://github.com/DarrylGamroth/vortex-stream/commit/8c3bfe1279bfe74e9d1d3fe220eed572d46b185f).
+The v1 stream ABI now includes all eight bounded observation functions.
+Both JLL recipes use [Vortex at `852d2940e`](https://github.com/DarrylGamroth/vortex/commit/852d2940ec1465b312431f581228db62074c3e52)
+and [vortex-stream at `9ee795a`](https://github.com/DarrylGamroth/vortex-stream/commit/9ee795a4e4ee45e11fc6379a547b80e97a505b9f).
 The fork pins the stream crates in Cargo.toml and Cargo.lock. Both
 providers should use the same fork revision for core and stream ABI parity.
 

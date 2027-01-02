@@ -27,7 +27,7 @@ function package(library, source, destination)
     archive = joinpath(mkpath(abspath(destination)), "VortexCUDA-$(triplet(platform))-$hash.tar.gz")
     digest = archive_artifact(hash, archive)
     base = "https://github.com/DarrylGamroth/VortexCUDA_jll.jl/releases/download"
-    url = "$base/VortexCUDA-v0.1.1%2B1/$(basename(archive))"
+    url = "$base/VortexCUDA-v0.1.2%2B0/$(basename(archive))"
     bind_artifact!(joinpath(@__DIR__, "Artifacts.toml"), "VortexCUDA", hash;
                    platform, download_info = [(url, digest)], force = true)
     println("$archive  sha256=$digest")

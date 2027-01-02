@@ -24,7 +24,10 @@ function verify_provider(cpu, cuda)
             ccall(dlsym(handle, abi), UInt32, ()) == 1 || error("expected version 1 for $abi")
         end
         for symbol in (:vx_cuda_session_new_on_device, :vx_cuda_device_batches_next_tensor,
-                       :vx_cuda_array_sink_open_file_block_rows, :vx_cuda_packer_new)
+                       :vx_cuda_array_sink_open_file_block_rows, :vx_cuda_packer_new,
+                       :vx_observation_open, :vx_observation_tail, :vx_observation_rows,
+                       :vx_observation_window, :vx_observation_verify,
+                       :vx_observation_get_stats, :vx_observation_release, :vx_observation_free)
             dlsym(handle, symbol)
         end
     end
